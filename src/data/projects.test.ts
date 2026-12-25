@@ -29,6 +29,7 @@ describe('project catalog', () => {
           `${prefix}Tagline`,
           project.statusKey,
           project.contributionKey,
+          project.featured ? `${prefix}CardContribution` : undefined,
           ...(project.technologyGroups?.map((group) => group.labelKey) ?? []),
           ...(project.featureKeys ?? []),
           ...(project.documentation?.map((item) => item.labelKey) ?? []),

@@ -12,9 +12,7 @@ const localizedProjects = projects.map((project) => {
     summary: t[`${key}Summary`],
     eyebrow: t[`${key}Eyebrow`],
     status: t[project.statusKey],
-    contribution:
-      project.slug === 'cliponomicon-api' ? t.cliponomiconApiCardContribution : undefined,
-    team: project.team?.map((member) => ({ ...member, role: t[member.roleKey] })),
+    contribution: t[`${key}CardContribution`],
   };
 });
 const featuredProjects = localizedProjects
@@ -42,7 +40,6 @@ const otherProjects = localizedProjects
           class:list={[
             'featured-project-card',
             { 'featured-project-card--primary': project.number === '01' },
-            { 'featured-project-card--secondary': project.number === '02' },
           ]}
         >
           <div class="featured-project-visual">
@@ -73,7 +70,7 @@ const otherProjects = localizedProjects
                 href={localizedPath(locale, `/projects/${project.slug}`)}
                 aria-label={t.viewProject.replace('{name}', project.name)}
               >
-                ↗
+                →
               </a>
             </div>
             <p class="featured-project-summary">{project.summary}</p>
@@ -82,19 +79,6 @@ const otherProjects = localizedProjects
                 <span>{t.contribution}</span>
                 {project.contribution}
               </p>
-            )}
-            {project.team && (
-              <div class="project-team">
-                <p class="eyebrow">{t.team}</p>
-                <ul>
-                  {project.team.map((member) => (
-                    <li>
-                      <span class="project-team-name">{member.name}</span>
-                      <span class="project-team-role">{member.role}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
             )}
             <div class="tag-row featured-project-tags">
               {project.stack.map((technology) => (
@@ -132,7 +116,7 @@ const otherProjects = localizedProjects
             <h3>
               <a href={localizedPath(locale, `/projects/${project.slug}`)}>
                 {project.name}
-                <span aria-hidden="true">↗</span>
+                <span aria-hidden="true">→</span>
               </a>
             </h3>
             <p>{project.summary}</p>

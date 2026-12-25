@@ -28,6 +28,8 @@ Los logos se sirven con `immutable` durante 7 días aunque su nombre no cambie a
 
 **Tarea · Prioridad media**
 
+**Estado (25/12/2026):** Hecho el CSS. Falta `deploy/nginx.conf`.
+
 - Unas 30 clases de CSS sin referencia, sobre todo en `projects.css` (`project-hero*`, `detail-team-*`, `project-release*`).
 - `deploy/nginx.conf`, que el `Dockerfile` no copia.
 

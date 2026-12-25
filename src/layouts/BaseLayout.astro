@@ -91,6 +91,19 @@ const ogImage = new URL(`/brand/og/${locale}.png`, site.url).toString();
       <script is:inline type="application/ld+json" set:html={serializeJsonLd(structuredData)} />
     )}
     <title>{pageTitle}</title>
+    <!-- Runs before the first paint, so the dark theme does not show for an instant. -->
+    <script is:inline>
+      {
+        let saved = null;
+        try {
+          saved = localStorage.getItem('spoodercore-theme');
+        } catch {
+          // Storage can be blocked. The system preference applies.
+        }
+        document.documentElement.dataset.theme =
+          saved || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      }
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#contenido">
@@ -180,7 +193,7 @@ const ogImage = new URL(`/brand/og/${locale}.png`, site.url).toString();
           <a href={localized(item.href)}>
             <span>{item.label}</span>
             <span class="mobile-nav-arrow" aria-hidden="true">
-              ↗
+              →
             </span>
           </a>
         ))}
@@ -209,10 +222,6 @@ const ogImage = new URL(`/brand/og/${locale}.png`, site.url).toString();
     </footer>
     <script>
       const themeButton = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
-      const theme =
-        localStorage.getItem('spoodercore-theme') ||
-        (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-      document.documentElement.dataset.theme = theme;
       const updateThemeButton = () => {
         const light = document.documentElement.dataset.theme === 'light';
         if (themeButton) {

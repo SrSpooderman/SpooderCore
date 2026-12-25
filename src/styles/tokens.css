@@ -1,18 +1,52 @@
+/* Dark theme values. theme.css redefines the colors for the light theme. */
 :root {
   color-scheme: dark;
+
+  /* Surfaces, from back to front */
   --bg: #111110;
   --bg-soft: #171716;
   --panel: #1b1b19;
-  --line: #30302d;
-  --line-soft: #252523;
+  --inset: #262623;
+
+  /* Borders: separators and cards, and the stronger one for controls */
+  --line: #343431;
+  --line-strong: #4b4a45;
+
+  /* Text, from most to least prominent. All of them reach 4.5:1 on every surface. */
   --ink: #f2f0e9;
-  --muted: #92918a;
+  --text: #c8c5bd;
+  --muted: #a19f97;
+
+  /* Accent for text and marks. White text needs the darker fill. */
   --red: #f04438;
-  --red-dark: #bc3028;
+  --red-fill: #c93228;
+  --red-fill-hover: #a92720;
+  --on-red: #ffffff;
+
+  --status: #e1a14a;
+  --metric-cpu: #d58a72;
+  --metric-memory: #d1b375;
+  --metric-storage: #a4b78a;
+  --shadow: none;
+
+  /* Backdrop for the logo drawn in white, dark in both themes */
+  --stage: #1b1b19;
+  --stage-ink: #c8c5bd;
+
   --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
   --sans:
     'Geom', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --display:
-    'Geom', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --wrap: 1360px;
+  --display: var(--sans);
+
+  /* 1rem is 16px on small screens and 19.2px from 681px up. See base.css. */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-md: 1.25rem;
+  --text-lg: 1.625rem;
+  --text-xl: 2rem;
+  --text-2xl: clamp(2.125rem, 4vw, 2.75rem);
+  --text-3xl: clamp(2.5rem, 6.4vw, 4.75rem);
+
+  --wrap: 85rem;
 }

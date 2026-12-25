@@ -78,6 +78,8 @@ SpiderFinance enlaza una demo que responde, pero `/demos` indica «Aún no hay d
 
 **Error · Prioridad baja** · `src/layouts/BaseLayout.astro`
 
+**Estado (25/12/2026):** Hecho.
+
 El tema se aplica en un script al final de la página, por lo que quien usa el claro puede ver antes el oscuro. Deducido del código, sin medir. Moverlo a un script breve `is:inline` en `<head>`.
 
 ## ER-09 · El saneado de los README no retiraba atributos

@@ -75,16 +75,11 @@ const structuredData = profilePage(
       </div>
       <div class="profile-actions">
         <a class="button button-primary" href={`mailto:${site.email}`}>
-          {t.emailAction} <span aria-hidden="true">↗</span>
+          {t.emailAction}
         </a>
         <a class="button button-outline" href={site.linkedin} target="_blank" rel="noreferrer">
           LinkedIn <span aria-hidden="true">↗</span>
         </a>
-      </div>
-      <div class="profile-focus" aria-label={t.focusLabel}>
-        {focusAreas.map((area) => (
-          <span>{area}</span>
-        ))}
       </div>
     </div>
 
@@ -120,6 +115,35 @@ const structuredData = profilePage(
     </aside>
   </section>
 
+  <section class="section wrap profile-work" id="projects">
+    <div class="section-heading">
+      <div>
+        <h2>{t.projectsHeading}</h2>
+      </div>
+      <p class="section-intro">{t.projectsIntro}</p>
+    </div>
+    <div class="profile-project-list">
+      {featuredProjects.map((project) => (
+        <a class="profile-project" href={localizedPath(locale, `/projects/${project.slug}`)}>
+          <span class="profile-project-number">{project.number}</span>
+          <div class="profile-project-main">
+            <h3>{project.name}</h3>
+            <p class="profile-project-description">
+              {projectMessages[`${messagePrefix(project.slug)}Summary`]}
+            </p>
+            <span class="profile-project-stack">{project.stack.join(' · ')}</span>
+          </div>
+          <span class="profile-project-arrow" aria-hidden="true">
+            →
+          </span>
+        </a>
+      ))}
+    </div>
+    <a class="profile-all-projects" href={localizedPath(locale, '/projects')}>
+      {t.allProjects} <span aria-hidden="true">→</span>
+    </a>
+  </section>
+
   <section class="profile-stack-band" aria-label={t.technologiesLabel}>
     <div class="wrap profile-stack-inner">
       <div class="profile-stack-heading">
@@ -141,38 +165,6 @@ const structuredData = profilePage(
     </div>
   </section>
 
-  <section class="section wrap profile-work" id="projects">
-    <div class="section-heading">
-      <div>
-        <h2>{t.projectsHeading}</h2>
-      </div>
-      <p class="section-intro">{t.projectsIntro}</p>
-    </div>
-    <div class="profile-project-list">
-      {featuredProjects.map((project) => (
-        <a class="profile-project" href={localizedPath(locale, `/projects/${project.slug}`)}>
-          <span class="profile-project-number">{project.number}</span>
-          <div class="profile-project-main">
-            <h3>
-              {project.name}
-              <span aria-hidden="true">→</span>
-            </h3>
-            <p class="profile-project-description">
-              {projectMessages[`${messagePrefix(project.slug)}Summary`]}
-            </p>
-            <span class="profile-project-stack">{project.stack.join(' · ')}</span>
-          </div>
-          <span class="profile-project-arrow" aria-hidden="true">
-            →
-          </span>
-        </a>
-      ))}
-    </div>
-    <a class="profile-all-projects" href={localizedPath(locale, '/projects')}>
-      {t.allProjects} <span aria-hidden="true">→</span>
-    </a>
-  </section>
-
   <section class="profile-about">
     <div class="wrap profile-about-inner">
       <div>
@@ -187,7 +179,7 @@ const structuredData = profilePage(
     <h2>{t.contactHeading}</h2>
     <div class="profile-actions">
       <a class="button button-primary" href={`mailto:${site.email}`}>
-        {site.email} <span aria-hidden="true">↗</span>
+        {site.email}
       </a>
       <a class="button button-outline" href={site.linkedin} target="_blank" rel="noreferrer">
         LinkedIn <span aria-hidden="true">↗</span>

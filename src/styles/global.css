@@ -1,7 +1,7 @@
 @import './tokens.css';
+@import './theme.css';
 @import './base.css';
 @import './content-pages.css';
 @import './responsive.css';
 @import './profile.css';
 @import './projects.css';
-@import './theme.css';

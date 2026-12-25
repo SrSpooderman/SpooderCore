@@ -25,7 +25,7 @@ Antes de dar por terminado un cambio, ejecuta los tres últimos en ese orden, qu
 - `src/layouts/BaseLayout.astro`: estructura común de las páginas.
 - `src/data/`: fichas de proyectos y consultas de releases y README a GitHub.
 - `src/i18n/`: configuración de idiomas y textos.
-- `src/styles/`: estilos, importados desde `global.css`. El orden de importación afecta a la cascada.
+- `src/styles/`: estilos, importados desde `global.css`. El orden de importación afecta a la cascada. Los colores y los tamaños de letra son variables de `tokens.css`; `theme.css` solo redefine los colores del tema claro. Las medidas van en `rem`.
 - `src/components/islands/`: web components con Lit para los datos que se cargan en el navegador. Se dibujan sin Shadow DOM para usar los estilos globales; sus cálculos van en `src/utils/`, con tests.
 - Los tests están junto al módulo que prueban, como `*.test.ts`.
 

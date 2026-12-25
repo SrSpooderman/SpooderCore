@@ -19,7 +19,7 @@ Análisis del portal hecho el 25 de diciembre de 2026 sobre el código, el resul
 1. **Reparaciones visibles:** ER-01 a ER-06. Hecho, pendiente de publicar.
 2. **Textos:** TX-01 a TX-04 y TX-07. Hecho, pendiente de publicar.
 3. **Visibilidad:** VI-01, VI-02, VI-03, VI-05 y VI-06, hecho, pendiente de publicar. Quedan las gestiones VI-07 y VI-08.
-4. **Estilos:** ES-01, ES-02 y ES-03.
+4. **Estilos:** ES-01 a ES-06, ES-08 y ER-08, hecho, pendiente de publicar.
 5. El resto, según prioridad.
 
 ## Decisiones pendientes

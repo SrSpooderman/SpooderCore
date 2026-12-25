@@ -278,7 +278,7 @@ const latestRelease = releases.find((release) => !release.prerelease) ?? release
               </ul>
             </details>
             <a class="project-resource-link" href={localizedPath(locale, '/downloads')}>
-              {t.allReleases} ↗
+              {t.allReleases} →
             </a>
           </div>
         </section>
@@ -305,7 +305,7 @@ const latestRelease = releases.find((release) => !release.prerelease) ?? release
   <section class="detail-next wrap">
     <p class="eyebrow">{t.title}</p>
     <a class="detail-next-link" href={localizedPath(locale, '/projects')}>
-      {t.backToList} <span>↗</span>
+      <span aria-hidden="true">←</span> {t.backToList}
     </a>
   </section>
 </BaseLayout>
