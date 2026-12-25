@@ -1,12 +1,12 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { projects } from '../../data/projects';
+import { messagePrefix, projects } from '../../data/projects';
 import { messages, localizedPath, type Locale } from '../../i18n/locales';
 
 const { locale } = Astro.props as { locale: Locale };
 const t = messages(locale, 'projects');
 const localizedProjects = projects.map((project) => {
-  const key = project.slug.replace(/-([a-z])/g, (_, letter: string) => letter.toUpperCase());
+  const key = messagePrefix(project.slug);
   return {
     ...project,
     summary: t[`${key}Summary`],
@@ -25,7 +25,7 @@ const otherProjects = localizedProjects
   .sort((a, b) => a.number.localeCompare(b.number));
 ---
 
-<BaseLayout locale={locale} active="/projects" title={t.title} description={t.description}>
+<BaseLayout locale={locale} active="/projects" title={t.metaTitle} description={t.description}>
   <section class="page-hero wrap projects-page-hero">
     <p class="eyebrow">{t.eyebrow}</p>
     <h1>

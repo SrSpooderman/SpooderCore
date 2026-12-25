@@ -1,5 +1,5 @@
 {
-  "title": "SpooderServer MK1",
+  "title": "Homelab: SpooderServer MK1",
   "description": "Homelab con Ubuntu 26.04.1 LTS, 6 núcleos de CPU y 15 GB de memoria.",
   "serverSpecs": "EQUIPO",
   "serverImageAlt": "ThinkCentre Mini utilizado como servidor del homelab.",

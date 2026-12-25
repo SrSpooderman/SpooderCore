@@ -1,23 +1,33 @@
 ---
 import '../styles/global.css';
 import { site } from '../data/site';
-import { localizedPath, localeNames, locales, messages, type Locale } from '../i18n/locales';
+import {
+  defaultLocale,
+  localizedPath,
+  localeNames,
+  locales,
+  messages,
+  type Locale,
+} from '../i18n/locales';
+import { serializeJsonLd } from '../utils/structuredData';
 interface Props {
   title?: string;
   description?: string;
   active?: string;
   locale?: Locale;
   noindex?: boolean;
+  structuredData?: object;
 }
 const { title = site.name, active = '', locale = 'es' } = Astro.props;
-const { noindex = false } = Astro.props;
+const { noindex = false, structuredData } = Astro.props;
 const t = messages(locale, 'common');
 const description = Astro.props.description ?? t.siteDescription;
-const pageTitle = title === site.name ? title : `${title} — ${site.name}`;
+const isHome = active === '/';
+const pageTitle = isHome ? `${site.author} | ${title}` : `${title} | ${site.author}`;
 const localePattern = new RegExp(`^/(?:${locales.join('|')})(?=/|$)`);
 const path = Astro.url.pathname.replace(localePattern, '') || '/';
 const canonicalPath = localizedPath(locale, path);
-const canonical = new URL(canonicalPath, siteUrl()).toString();
+const canonical = new URL(canonicalPath, site.url).toString();
 const languages = locales.map((code) => ({
   code,
   name: (localeNames as Record<string, string>)[code],
@@ -29,9 +39,7 @@ const nav = [
   { href: '/lab', label: t.lab },
 ];
 const localized = (href: string) => localizedPath(locale, href);
-function siteUrl() {
-  return 'https://www.spoodercore.com';
-}
+const ogImage = new URL(`/brand/og/${locale}.png`, site.url).toString();
 ---
 
 <!doctype html>
@@ -54,28 +62,34 @@ function siteUrl() {
       type="image/svg+xml"
       href="/brand/spoodercore/logo%20spoodercore_icono%20color.svg"
     />
-    <link rel="apple-touch-icon" href="/brand/spoodercore/logo%20spoodercore_icono%20color.svg" />
-    <meta property="og:type" content="website" />
+    <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
+    <meta property="og:type" content={isHome ? 'profile' : 'website'} />
+    <meta property="og:locale" content={locale === 'es' ? 'es_ES' : 'en_US'} />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta
-      property="og:image"
-      content="https://www.spoodercore.com/brand/spoodercore/logo%20spoodercore_icono%20color.svg"
-    />
-    <meta property="og:image:type" content="image/svg+xml" />
-    <meta property="og:image:width" content="842" />
-    <meta property="og:image:height" content="595" />
-    <meta property="og:image:alt" content={t.brandAlt} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={t.ogImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
     {languages.map(({ code }) => (
       <link
         rel="alternate"
         hreflang={code}
-        href={new URL(localizedPath(code as Locale, path), siteUrl()).toString()}
+        href={new URL(localizedPath(code as Locale, path), site.url).toString()}
       />
     ))}
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href={new URL(localizedPath(defaultLocale, path), site.url).toString()}
+    />
+    {structuredData && (
+      <script is:inline type="application/ld+json" set:html={serializeJsonLd(structuredData)} />
+    )}
     <title>{pageTitle}</title>
   </head>
   <body>

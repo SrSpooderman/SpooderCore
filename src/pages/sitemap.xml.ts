@@ -1,9 +1,10 @@
 import type { APIRoute } from 'astro';
 import { projects } from '../data/projects';
-import { locales, localizedPath, type Locale } from '../i18n/locales';
+import { site } from '../data/site';
+import { defaultLocale, locales, localizedPath, type Locale } from '../i18n/locales';
 
 export const GET: APIRoute = () => {
-  const base = 'https://www.spoodercore.com';
+  const base = site.url;
   const paths = [
     '/',
     '/projects',
@@ -17,12 +18,14 @@ export const GET: APIRoute = () => {
         locale,
         url: `${base}${localizedPath(locale as Locale, path)}`,
       }));
+      const fallback = `${base}${localizedPath(defaultLocale, path)}`;
       return alternates.map(({ url }) => {
         const links = alternates
           .map(
             (alternate) =>
               `<xhtml:link rel="alternate" hreflang="${alternate.locale}" href="${alternate.url}"/>`,
           )
+          .concat(`<xhtml:link rel="alternate" hreflang="x-default" href="${fallback}"/>`)
           .join('');
         return `  <url><loc>${url}</loc>${links}</url>`;
       });

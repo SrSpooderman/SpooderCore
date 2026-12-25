@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { getProject, projects } from './projects';
+import { getProject, messagePrefix, projects } from './projects';
 import { locales, messages } from '../i18n/locales';
 
 describe('project catalog', () => {
@@ -21,13 +21,12 @@ describe('project catalog', () => {
       const keys = new Set(Object.keys(catalog));
 
       for (const project of projects) {
-        const prefix = project.slug.replace(/-([a-z])/g, (_, letter: string) =>
-          letter.toUpperCase(),
-        );
+        const prefix = messagePrefix(project.slug);
         const references = [
           `${prefix}Summary`,
           `${prefix}Description`,
           `${prefix}Eyebrow`,
+          `${prefix}Tagline`,
           project.statusKey,
           project.contributionKey,
           ...(project.technologyGroups?.map((group) => group.labelKey) ?? []),

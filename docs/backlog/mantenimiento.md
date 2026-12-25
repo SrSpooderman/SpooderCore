@@ -35,6 +35,8 @@ Los logos se sirven con `immutable` durante 7 días aunque su nombre no cambie a
 
 **Mejora · Prioridad media** · `HomePage.astro`, `projects.ts`, `astro.config.mjs`
 
+**Estado (25/12/2026):** Hecho. `astro.config.mjs` importa los proyectos de `projects.ts`.
+
 La portada repite nombre, número y enlace de cuatro proyectos, y las redirecciones repiten los slugs. Generarlos desde `projects.ts`. La conversión de slug a prefijo de clave también está copiada en tres componentes y un test.
 
 ## MA-07 · Comprobaciones automáticas

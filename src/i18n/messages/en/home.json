@@ -1,5 +1,5 @@
 {
-  "title": "Francisco Valencia — Software developer",
+  "title": "Backend software developer",
   "description": "Francisco Valencia, backend software developer. APIs, integrations, databases, software architecture and deployment.",
   "bioFocus": "I design and develop APIs, backend services and system integrations.",
   "bioWorkflow": "My work covers architecture, data modelling, implementation and deployment.",
@@ -38,6 +38,5 @@
   "architectureHeading": "Architecture and deployment",
   "architectureIntro": "Alongside development, I handle the deployment, automation and maintenance of the services.",
   "contactHeading": "Contact",
-  "emailAction": "Email me",
-  "emailContact": "francisco.valeespa@gmail.com"
+  "emailAction": "Email me"
 }

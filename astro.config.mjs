@@ -1,5 +1,6 @@
 import { defineConfig } from 'astro/config';
 import localeConfig from './src/i18n/config.json' with { type: 'json' };
+import { projects } from './src/data/projects.ts';
 
 // `astro dev` has no Nginx, so it reaches the same sources without cache.
 const githubProxy = {
@@ -34,14 +35,7 @@ export default defineConfig({
     '/es/downloads': '/downloads',
     '/es/lab': '/lab',
     ...Object.fromEntries(
-      [
-        'spiderfinance',
-        'cliponomicon-api',
-        'spiderportfolio',
-        'spidertomp3',
-        'spiderawake',
-        'rehuse',
-      ].map((slug) => [`/es/projects/${slug}`, `/projects/${slug}`]),
+      projects.map(({ slug }) => [`/es/projects/${slug}`, `/projects/${slug}`]),
     ),
   },
 });

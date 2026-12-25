@@ -1,5 +1,5 @@
 {
-  "title": "Francisco Valencia — Desarrollador de software",
+  "title": "Desarrollador de software backend",
   "description": "Francisco Valencia, desarrollador de software backend. APIs, integraciones, bases de datos, arquitectura de software y despliegue.",
   "bioFocus": "Diseño y desarrollo APIs, servicios backend e integraciones entre sistemas.",
   "bioWorkflow": "Mi trabajo abarca la arquitectura, el modelo de datos, la implementación y el despliegue.",
@@ -38,6 +38,5 @@
   "architectureHeading": "Arquitectura y despliegue",
   "architectureIntro": "Además del desarrollo, me encargo del despliegue, la automatización y el mantenimiento de los servicios.",
   "contactHeading": "Contacto",
-  "emailAction": "Email",
-  "emailContact": "francisco.valeespa@gmail.com"
+  "emailAction": "Email"
 }

@@ -17,12 +17,12 @@
   "darkMode": "Activar modo oscuro",
   "lightModeTitle": "Modo claro",
   "darkModeTitle": "Modo oscuro",
-  "brandAlt": "Logo de SpooderCore",
   "siteDescription": "Francisco Valencia, desarrollador de software backend. APIs, integraciones, bases de datos, arquitectura de software y despliegue.",
   "notFoundTitle": "Página no encontrada",
   "notFoundDescription": "Puede que la dirección esté mal escrita o que la página haya cambiado de sitio.",
   "notFoundEyebrow": "ERROR 404 / PÁGINA NO ENCONTRADA",
   "notFoundHeadingStart": "No encontramos",
   "notFoundHeadingEnd": "esta página",
-  "backToProfile": "Ir al inicio"
+  "backToProfile": "Ir al inicio",
+  "ogImageAlt": "Francisco Valencia, desarrollador de software backend"
 }

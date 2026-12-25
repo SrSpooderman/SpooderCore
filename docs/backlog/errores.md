@@ -68,6 +68,8 @@ SpiderFinance enlaza una demo que responde, pero `/demos` indica «Aún no hay d
 
 **Error · Prioridad media** · `src/components/pages/ProjectDetailPage.astro`, `src/data/releases.ts`
 
+**Estado (25/12/2026):** Hecho. Los títulos del README bajan dos niveles.
+
 - Hay un `<main>` dentro de otro: el de la ficha debe ser un `<div>`.
 - El README incrustado añade un segundo `<h1>`. Rebajar sus títulos un nivel o más al sanearlo.
 - Los apartados usan `<p class="eyebrow">` en lugar de `<h2>`, así que lectores de pantalla y buscadores no los ven como secciones.
@@ -77,3 +79,11 @@ SpiderFinance enlaza una demo que responde, pero `/demos` indica «Aún no hay d
 **Error · Prioridad baja** · `src/layouts/BaseLayout.astro`
 
 El tema se aplica en un script al final de la página, por lo que quien usa el claro puede ver antes el oscuro. Deducido del código, sin medir. Moverlo a un script breve `is:inline` en `<head>`.
+
+## ER-09 · El saneado de los README no retiraba atributos
+
+**Error · Prioridad alta** · `src/data/releases.ts`
+
+**Estado (25/12/2026):** Hecho, con test.
+
+`allowAttributes` de `ultrahtml` no elimina los atributos que no figuran en la lista, así que `onclick` y similares pasaban. No había ninguno en los README publicados, porque GitHub los limpia antes.

@@ -1,8 +1,10 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getProject } from '../../data/projects';
+import { getProject, messagePrefix } from '../../data/projects';
 import { messages, localizedPath, type Locale } from '../../i18n/locales';
+import { site } from '../../data/site';
 import { formatReleaseSize } from '../../utils/format';
+import { projectPage } from '../../utils/structuredData';
 
 const { slug, readmeHtml, releases, locale } = Astro.props as {
   slug: string;
@@ -12,7 +14,7 @@ const { slug, readmeHtml, releases, locale } = Astro.props as {
 };
 const sourceProject = getProject(slug)!;
 const t = messages(locale, 'projects');
-const prefix = sourceProject.slug.replace(/-([a-z])/g, (_, letter: string) => letter.toUpperCase());
+const prefix = messagePrefix(sourceProject.slug);
 const project = {
   ...sourceProject,
   summary: t[`${prefix}Summary`],
@@ -32,10 +34,26 @@ const project = {
     sourceProject.screenshots?.map((image) => ({ ...image, alt: t[image.altKey] })) ?? [],
   team: sourceProject.team?.map((member) => ({ ...member, role: t[member.roleKey] })) ?? [],
 };
+const structuredData = projectPage(
+  {
+    url: new URL(localizedPath(locale, `/projects/${slug}`), site.url).toString(),
+    name: project.name,
+    description: project.summary,
+    technologies: project.stack,
+    repository: project.repository,
+  },
+  locale,
+);
 const latestRelease = releases.find((release) => !release.prerelease) ?? releases[0];
 ---
 
-<BaseLayout locale={locale} title={project.name} description={project.summary} active="/projects">
+<BaseLayout
+  locale={locale}
+  title={`${project.name}: ${t[`${prefix}Tagline`]}`}
+  structuredData={structuredData}
+  description={project.summary}
+  active="/projects"
+>
   <header class="project-detail-header wrap">
     <div class="project-detail-title">
       {project.logo ? (
@@ -90,11 +108,11 @@ const latestRelease = releases.find((release) => !release.prerelease) ?? release
     )}
   </header>
 
-  <main class="project-detail-layout wrap">
+  <div class="project-detail-layout wrap">
     <div class="project-detail-main">
       {project.contribution && (
         <section class="project-detail-section project-detail-contribution">
-          <p class="eyebrow">{t.contribution}</p>
+          <h2 class="eyebrow">{t.contribution}</h2>
           <p>{project.contribution}</p>
           {project.contributionSources && (
             <p class="project-commits">
@@ -110,13 +128,13 @@ const latestRelease = releases.find((release) => !release.prerelease) ?? release
       )}
 
       <section class="project-detail-section project-origin">
-        <p class="eyebrow">{t.descriptionLabel}</p>
+        <h2 class="eyebrow">{t.descriptionLabel}</h2>
         <p class="project-description">{project.description}</p>
       </section>
 
       {project.features?.length > 0 && (
         <section class="project-detail-section project-detail-features">
-          <p class="eyebrow">{t.features}</p>
+          <h2 class="eyebrow">{t.features}</h2>
           <ul>
             {project.features.map((feature) => (
               <li>{feature}</li>
@@ -127,7 +145,7 @@ const latestRelease = releases.find((release) => !release.prerelease) ?? release
 
       {project.screenshots?.length > 0 && (
         <section class="project-detail-section project-detail-gallery">
-          <p class="eyebrow">{t.gallery}</p>
+          <h2 class="eyebrow">{t.gallery}</h2>
           <div class="project-screenshot-grid">
             {project.screenshots.map((image) => (
               <figure>
@@ -155,7 +173,7 @@ const latestRelease = releases.find((release) => !release.prerelease) ?? release
 
       {project.team?.length > 0 && (
         <section class="project-detail-section project-detail-team">
-          <p class="eyebrow">{t.team}</p>
+          <h2 class="eyebrow">{t.team}</h2>
           <ul>
             {project.team.map((member) => (
               <li>
@@ -188,7 +206,7 @@ const latestRelease = releases.find((release) => !release.prerelease) ?? release
 
       {project.documentation?.length > 0 && (
         <nav class="project-detail-section project-doc-links" aria-label={t.projectResources}>
-          <p class="eyebrow">{t.projectResources}</p>
+          <h2 class="eyebrow">{t.projectResources}</h2>
           <ul>
             {project.documentation.map((item) => (
               <li>
@@ -268,7 +286,7 @@ const latestRelease = releases.find((release) => !release.prerelease) ?? release
     </div>
 
     <aside class="project-facts">
-      <p class="eyebrow">{t.technicalSheet}</p>
+      <h2 class="eyebrow">{t.technicalSheet}</h2>
       {project.technologyGroups ? (
         project.technologyGroups.map((group) => (
           <div class="project-fact">
@@ -283,7 +301,7 @@ const latestRelease = releases.find((release) => !release.prerelease) ?? release
         </div>
       )}
     </aside>
-  </main>
+  </div>
   <section class="detail-next wrap">
     <p class="eyebrow">{t.title}</p>
     <a class="detail-next-link" href={localizedPath(locale, '/projects')}>

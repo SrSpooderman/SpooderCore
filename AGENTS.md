@@ -42,9 +42,10 @@ Antes de dar por terminado un cambio, ejecuta los tres últimos en ese orden, qu
 
 1. Crear la ficha en `src/data/projects.ts` con `slug` y `number` únicos.
 2. Añadir sus textos a `projects.json` en cada idioma. `src/data/projects.test.ts` indica las claves obligatorias.
-3. Añadir el slug a la lista de redirecciones `/es/projects/<slug>` de `astro.config.mjs`, que se mantiene a mano.
 
-El sitemap y las páginas de detalle se generan a partir de la ficha.
+El sitemap, las redirecciones, la portada (si `featured` es `true`) y las páginas de detalle se generan a partir de la ficha.
+
+La imagen para compartir enlaces está en `public/brand/og/<locale>.png` y su plantilla en `scripts/og-template.html`.
 
 ## Datos externos
 

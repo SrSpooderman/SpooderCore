@@ -830,16 +830,16 @@
   font-weight: 550;
   line-height: 1.25;
 }
-.project-readme-content h1 {
+.project-readme-content h3 {
   margin-top: 0;
   font-size: 32px;
 }
-.project-readme-content h2 {
+.project-readme-content h4 {
   padding-bottom: 8px;
   border-bottom: 1px solid #373633;
   font-size: 24px;
 }
-.project-readme-content h3 {
+.project-readme-content h5 {
   font-size: 19px;
 }
 .project-readme-content p,
@@ -1246,10 +1246,10 @@
     padding: 18px;
     font-size: 15px;
   }
-  .project-readme-content h1 {
+  .project-readme-content h3 {
     font-size: 26px;
   }
-  .project-readme-content h2 {
+  .project-readme-content h4 {
     font-size: 21px;
   }
   .project-release-heading {

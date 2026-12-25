@@ -336,6 +336,32 @@ async function getReadmeFromRepositoryPage(repository: ProjectRepository): Promi
   }
 }
 
+const README_ATTRIBUTES: Record<string, string[]> = {
+  'aria-label': ['a'],
+  alt: ['img'],
+  colspan: ['td', 'th'],
+  height: ['img'],
+  href: ['a'],
+  id: ['a', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6'],
+  rowspan: ['td', 'th'],
+  src: ['img'],
+  title: ['a', 'img'],
+  width: ['img'],
+};
+
+// The page already uses h1 for the project and h2 for the section that holds the README.
+const README_HEADING_OFFSET = 2;
+
+/**
+ * Prepares the HTML of a README for the project page.
+ *
+ * Why it exists: the HTML comes from a repository and is not trusted, so only known
+ * elements and attributes are kept and every URL must be HTTPS. Relative URLs are
+ * resolved against the repository, or against github.com when they start with `/`, and
+ * headings are lowered to fit the page outline.
+ *
+ * @returns The clean HTML, or `null` when there is no content.
+ */
 async function sanitizeReadme(
   html: string,
   repository: string,
@@ -381,28 +407,23 @@ async function sanitizeReadme(
       'tr',
       'ul',
     ],
-    allowAttributes: {
-      alt: ['img'],
-      colspan: ['td', 'th'],
-      height: ['img'],
-      href: ['a'],
-      id: ['a', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6'],
-      rowspan: ['td', 'th'],
-      src: ['img'],
-      title: ['a', 'img'],
-      width: ['img'],
-    },
   })(document);
 
   walkSync(document, (node) => {
     if (node.type !== ELEMENT_NODE) return;
+    // `allowAttributes` of ultrahtml does not drop the attributes it leaves out.
+    for (const attribute of Object.keys(node.attributes)) {
+      if (!README_ATTRIBUTES[attribute]?.includes(node.name)) delete node.attributes[attribute];
+    }
+    const level = node.name.match(/^h([1-6])$/)?.[1];
+    if (level) node.name = `h${Math.min(6, Number(level) + README_HEADING_OFFSET)}`;
     for (const attribute of ['href', 'src'] as const) {
       const value = node.attributes[attribute];
       if (!value) continue;
       if (attribute === 'href' && value.startsWith('#')) continue;
 
       const base =
-        attribute === 'src'
+        attribute === 'src' && !value.startsWith('/')
           ? `https://raw.githubusercontent.com/${repository}/${branch}/`
           : `https://github.com/${repository}/blob/${branch}/`;
       try {

@@ -222,3 +222,12 @@ export const projects: Project[] = [
 ];
 
 export const getProject = (slug: string) => projects.find((project) => project.slug === slug);
+
+/** Projects shown on the home page and at the top of the catalog, in display order. */
+export const featuredProjects = projects
+  .filter((project) => project.featured)
+  .sort((a, b) => a.number.localeCompare(b.number));
+
+/** Converts a slug such as `my-project` into its translation key prefix, `myProject`. */
+export const messagePrefix = (slug: string) =>
+  slug.replace(/-([a-z])/g, (_, letter: string) => letter.toUpperCase());

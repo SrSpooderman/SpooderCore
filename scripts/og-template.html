@@ -1,0 +1,35 @@
+<!doctype html>
+<!-- Source of public/brand/og/<locale>.png. Open from a server that also serves public/,
+     with ?role=<text>, and capture it at 1200x630. -->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link href="https://fonts.googleapis.com/css2?family=Geom:wght@300..900&display=block" rel="stylesheet" />
+    <style>
+      body { margin: 0; width: 1200px; height: 630px; box-sizing: border-box; padding: 84px 88px;
+        display: flex; flex-direction: column; justify-content: space-between; overflow: hidden;
+        background: #111110; color: #f2f0e9; font-family: Geom, sans-serif;
+        border-left: 14px solid #f04438; }
+      header { display: flex; align-items: center; gap: 20px; font-size: 32px; }
+      header img { width: 64px; height: 64px; object-fit: contain; }
+      h1 { margin: 0; font-size: 116px; line-height: 1; font-weight: 600; white-space: nowrap; }
+      h1 span { color: #f04438; }
+      p { margin: 28px 0 0; font-size: 46px; color: #d4d1c8; }
+      footer { font-size: 30px; color: #aaa9a1; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <img src="/brand/spoodercore/logo%20spoodercore_icono%20blanco.svg" alt="" />
+      <span><b>Spooder</b>core</span>
+    </header>
+    <div>
+      <h1>Francisco <span>Valencia</span></h1>
+      <p id="role"></p>
+    </div>
+    <footer>www.spoodercore.com</footer>
+    <script>
+      document.getElementById('role').textContent = new URLSearchParams(location.search).get('role');
+    </script>
+  </body>
+</html>

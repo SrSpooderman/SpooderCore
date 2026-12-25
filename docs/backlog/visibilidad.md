@@ -6,11 +6,15 @@ No se ha consultado la posición en buscadores. VI-07 permite medirla antes y de
 
 **Error · Prioridad alta** · `src/layouts/BaseLayout.astro`
 
+**Estado (25/12/2026):** Hecho para el sitio, con una imagen por idioma en `public/brand/og/`. Falta una por proyecto.
+
 `og:image` es un SVG, formato que las principales redes no muestran en sus vistas previas. Crear un PNG de 1200 × 630 con nombre y especialidad, y usar `summary_large_image`. Después, una imagen por proyecto. `apple-touch-icon` también necesita PNG.
 
 ## VI-02 · Títulos y descripciones
 
 **Mejora · Prioridad alta**
+
+**Estado (25/12/2026):** Hecho. El `<h1>` de la portada se mantiene solo con el nombre.
 
 - La portada se titula «Francisco Valencia — Desarrollador de software — SpooderCore». Propuesta: «Francisco Valencia | Desarrollador de software backend», sin anclarlo a un lenguaje.
 - Las fichas se titulan «ReHuse — SpooderCore», sin nombre ni tema. Propuesta: «ReHuse: API de fisioterapia con FastAPI | Francisco Valencia».
@@ -20,6 +24,8 @@ No se ha consultado la posición en buscadores. VI-07 permite medirla antes y de
 ## VI-03 · Datos estructurados
 
 **Mejora · Prioridad alta** · `src/layouts/BaseLayout.astro`
+
+**Estado (25/12/2026):** Hecho.
 
 No hay JSON-LD. Añadir `ProfilePage` con `Person` en la portada (nombre, alias, profesión, GitHub y LinkedIn en `sameAs`) y `SoftwareSourceCode` en las fichas. Ayuda a los buscadores a relacionar tu nombre, el alias y los perfiles.
 
@@ -37,11 +43,15 @@ No hay JSON-LD. Añadir `ProfilePage` con `Person` en la portada (nombre, alias,
 
 **Mejora · Prioridad alta** · `src/components/pages/HomePage.astro`
 
+**Estado (25/12/2026):** Hecho.
+
 Los cuatro proyectos envían a GitHub y sacan al visitante del portfolio. Enlazar a `/projects/<slug>` y dejar GitHub como enlace secundario. También refuerza las fichas en buscadores.
 
 ## VI-06 · Sitemap e idiomas
 
 **Mejora · Prioridad baja** · `src/pages/sitemap.xml.ts`
+
+**Estado (25/12/2026):** Hecho `x-default`. `lastmod` queda fuera: no hay una fecha de contenido fiable.
 
 Añadir `hreflang="x-default"` y `lastmod` con una fecha real de contenido.
 

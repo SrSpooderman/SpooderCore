@@ -1,7 +1,9 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getProject } from '../../data/projects';
+import { featuredProjects, messagePrefix } from '../../data/projects';
+import { site } from '../../data/site';
 import { messages, localizedPath, type Locale } from '../../i18n/locales';
+import { profilePage } from '../../utils/structuredData';
 const { locale } = Astro.props as { locale: Locale };
 const t = messages(locale, 'home');
 const projectMessages = messages(locale, 'projects');
@@ -42,39 +44,24 @@ const technologyGroups = [
     technologies: [t.mcpServers, t.apiIntegration, 'Git', 'GitHub Actions', 'CI/CD'],
   },
 ];
-const projects = [
+const structuredData = profilePage(
   {
-    number: '01',
-    name: 'Cliponomicon API',
-    description: projectMessages.cliponomiconApiSummary,
-    stack: getProject('cliponomicon-api')!.stack.join(' · '),
-    href: 'https://github.com/SrSpooderman/CliponomiconAPI',
+    url: new URL(localizedPath(locale, '/'), site.url).toString(),
+    jobTitle: t.profileRole,
+    description: t.description,
+    topics: focusAreas,
   },
-  {
-    number: '02',
-    name: 'SpiderFinance',
-    description: projectMessages.spiderfinanceSummary,
-    stack: getProject('spiderfinance')!.stack.join(' · '),
-    href: 'https://github.com/SrSpooderman/SpiderFinance',
-  },
-  {
-    number: '03',
-    name: 'SpiderToMP3',
-    description: projectMessages.spidertomp3Summary,
-    stack: getProject('spidertomp3')!.stack.join(' · '),
-    href: 'https://github.com/SrSpooderman/SpiderToMP3',
-  },
-  {
-    number: '04',
-    name: 'ReHuse',
-    description: projectMessages.rehuseSummary,
-    stack: getProject('rehuse')!.stack.join(' · '),
-    href: localizedPath(locale, '/projects/rehuse'),
-  },
-];
+  locale,
+);
 ---
 
-<BaseLayout locale={locale} active="/" title={t.title} description={t.description}>
+<BaseLayout
+  locale={locale}
+  active="/"
+  title={t.title}
+  description={t.description}
+  structuredData={structuredData}
+>
   <section class="profile-hero wrap">
     <div class="profile-intro">
       <h1>
@@ -87,15 +74,10 @@ const projects = [
         ))}
       </div>
       <div class="profile-actions">
-        <a class="button button-primary" href="mailto:francisco.valeespa@gmail.com">
+        <a class="button button-primary" href={`mailto:${site.email}`}>
           {t.emailAction} <span aria-hidden="true">↗</span>
         </a>
-        <a
-          class="button button-outline"
-          href="https://linkedin.com/in/franciscovaleespa"
-          target="_blank"
-          rel="noreferrer"
-        >
+        <a class="button button-outline" href={site.linkedin} target="_blank" rel="noreferrer">
           LinkedIn <span aria-hidden="true">↗</span>
         </a>
       </div>
@@ -167,24 +149,21 @@ const projects = [
       <p class="section-intro">{t.projectsIntro}</p>
     </div>
     <div class="profile-project-list">
-      {projects.map((project) => (
-        <a
-          class="profile-project"
-          href={project.href}
-          target={project.href.startsWith('https://') ? '_blank' : undefined}
-          rel={project.href.startsWith('https://') ? 'noreferrer' : undefined}
-        >
+      {featuredProjects.map((project) => (
+        <a class="profile-project" href={localizedPath(locale, `/projects/${project.slug}`)}>
           <span class="profile-project-number">{project.number}</span>
           <div class="profile-project-main">
             <h3>
               {project.name}
-              <span aria-hidden="true">↗</span>
+              <span aria-hidden="true">→</span>
             </h3>
-            <p class="profile-project-description">{project.description}</p>
-            <span class="profile-project-stack">{project.stack}</span>
+            <p class="profile-project-description">
+              {projectMessages[`${messagePrefix(project.slug)}Summary`]}
+            </p>
+            <span class="profile-project-stack">{project.stack.join(' · ')}</span>
           </div>
           <span class="profile-project-arrow" aria-hidden="true">
-            ↗
+            →
           </span>
         </a>
       ))}
@@ -207,15 +186,10 @@ const projects = [
   <section class="section wrap profile-connect">
     <h2>{t.contactHeading}</h2>
     <div class="profile-actions">
-      <a class="button button-primary" href="mailto:francisco.valeespa@gmail.com">
-        {t.emailContact} <span aria-hidden="true">↗</span>
+      <a class="button button-primary" href={`mailto:${site.email}`}>
+        {site.email} <span aria-hidden="true">↗</span>
       </a>
-      <a
-        class="button button-outline"
-        href="https://linkedin.com/in/franciscovaleespa"
-        target="_blank"
-        rel="noreferrer"
-      >
+      <a class="button button-outline" href={site.linkedin} target="_blank" rel="noreferrer">
         LinkedIn <span aria-hidden="true">↗</span>
       </a>
     </div>

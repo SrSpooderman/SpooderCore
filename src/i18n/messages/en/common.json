@@ -17,12 +17,12 @@
   "darkMode": "Switch to dark mode",
   "lightModeTitle": "Light mode",
   "darkModeTitle": "Dark mode",
-  "brandAlt": "SpooderCore logo",
   "siteDescription": "Francisco Valencia, backend software developer. APIs, integrations, databases, software architecture and deployment.",
   "notFoundTitle": "Page not found",
   "notFoundDescription": "The address might be wrong, or the page may have moved.",
   "notFoundEyebrow": "ERROR 404 / PAGE NOT FOUND",
   "notFoundHeadingStart": "We couldn’t find",
   "notFoundHeadingEnd": "this page",
-  "backToProfile": "Go home"
+  "backToProfile": "Go home",
+  "ogImageAlt": "Francisco Valencia, backend software developer"
 }
