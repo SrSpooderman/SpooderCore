@@ -8,14 +8,10 @@ export interface Project {
   repository?: string;
   demoUrl?: string;
   releaseRepository?: string;
-  statusKey?: string;
+  statusKey: string;
   featureKeys?: string[];
   technologyGroups?: { labelKey: string; technologies: string[] }[];
   contributionKey?: string;
-  quoteKey?: string;
-  scopeNoteKey?: string;
-  interestingKey?: string;
-  interestingTitleKey?: string;
   contributionSources?: string[];
   documentation?: { labelKey: string; url: string }[];
   screenshots?: { src: string; altKey: string }[];
@@ -29,17 +25,19 @@ export const projects: Project[] = [
     stack: ['React', 'FastAPI', 'PostgreSQL', 'Docker'],
     featured: true,
     number: '02',
+    statusKey: 'statusStable',
+    featureKeys: [
+      'spiderfinanceFeaturePlanning',
+      'spiderfinanceFeatureForecasts',
+      'spiderfinanceFeatureAccounts',
+      'spiderfinanceFeatureBudgets',
+    ],
+    contributionKey: 'spiderfinanceContribution',
     technologyGroups: [
       { labelKey: 'techFrontend', technologies: ['React', 'TypeScript', 'Vite'] },
       { labelKey: 'techBackend', technologies: ['Python', 'FastAPI', 'SQLAlchemy'] },
       { labelKey: 'techData', technologies: ['PostgreSQL', 'SQLite'] },
       { labelKey: 'techDeployment', technologies: ['Docker', 'Nginx'] },
-    ],
-    statusKey: 'spiderfinanceStatus',
-    featureKeys: [
-      'spiderfinanceFeaturePlanning',
-      'spiderfinanceFeatureForecasts',
-      'spiderfinanceFeatureAccounts',
     ],
     contributionSources: [
       'https://github.com/SrSpooderman/SpiderFinance/commit/d076d337f2d2e4aed8e41b3b25516fd7324decb4',
@@ -81,6 +79,15 @@ export const projects: Project[] = [
     stack: ['React', 'FastAPI', 'MySQL', 'Redis', 'FFmpeg'],
     featured: true,
     number: '01',
+    statusKey: 'statusStable',
+    featureKeys: [
+      'cliponomiconApiFeatureUpload',
+      'cliponomiconApiFeatureProcessing',
+      'cliponomiconApiFeaturePlayback',
+      'cliponomiconApiFeatureAuth',
+      'cliponomiconApiFeatureBackoffice',
+    ],
+    contributionKey: 'cliponomiconApiContribution',
     technologyGroups: [
       { labelKey: 'techFrontend', technologies: ['React', 'TypeScript', 'Vite'] },
       { labelKey: 'techBackend', technologies: ['Python', 'FastAPI', 'SQLAlchemy'] },
@@ -89,13 +96,6 @@ export const projects: Project[] = [
         labelKey: 'techProcessingAndDeployment',
         technologies: ['FFmpeg', 'Docker', 'Nginx'],
       },
-    ],
-    statusKey: 'cliponomiconApiStatus',
-    featureKeys: [
-      'cliponomiconApiFeatureUpload',
-      'cliponomiconApiFeatureProcessing',
-      'cliponomiconApiFeaturePlayback',
-      'cliponomiconApiFeatureBackoffice',
     ],
     contributionSources: [
       'https://github.com/SrSpooderman/CliponomiconAPI/commit/8f9da2286ccb28a9655c22c121351b5f90d0492c',
@@ -134,11 +134,11 @@ export const projects: Project[] = [
     stack: ['React', 'Puck', 'FastAPI', 'PostgreSQL'],
     featured: false,
     number: '05',
-    statusKey: 'spiderportfolioStatus',
+    statusKey: 'statusDiscontinued',
     featureKeys: [
-      'spiderportfolioFeatureContent',
-      'spiderportfolioFeaturePreview',
-      'spiderportfolioFeaturePublishing',
+      'spiderportfolioFeatureEditor',
+      'spiderportfolioFeatureDrafts',
+      'spiderportfolioFeatureExport',
     ],
     technologyGroups: [
       { labelKey: 'techVisualEditor', technologies: ['React', 'Puck'] },
@@ -152,14 +152,19 @@ export const projects: Project[] = [
     stack: ['Python', 'PySide6', 'yt-dlp', 'FFmpeg'],
     featured: true,
     number: '03',
+    statusKey: 'statusStable',
+    featureKeys: [
+      'spidertomp3FeaturePlaylists',
+      'spidertomp3FeatureQueue',
+      'spidertomp3FeatureLists',
+      'spidertomp3FeaturePodcasts',
+      'spidertomp3FeatureUpdates',
+    ],
+    contributionKey: 'spidertomp3Contribution',
     technologyGroups: [
       { labelKey: 'techDesktop', technologies: ['Python', 'PySide6', 'Qt Widgets'] },
       { labelKey: 'techMedia', technologies: ['yt-dlp', 'FFmpeg', 'Mutagen'] },
     ],
-    statusKey: 'spidertomp3Status',
-    interestingKey: 'spidertomp3Interesting',
-    featureKeys: ['spidertomp3FeaturePlaylists', 'spidertomp3FeatureFormats'],
-    scopeNoteKey: 'spidertomp3ScopeNote',
     contributionSources: [
       'https://github.com/SrSpooderman/SpiderToMP3/commit/df1c1c28cea43105743fd78372733045ed5ae35a',
       'https://github.com/SrSpooderman/SpiderToMP3/commit/db9738ee52bdd020cfe4f1b824675debfdf4814e',
@@ -196,9 +201,8 @@ export const projects: Project[] = [
     stack: ['Python', 'Kivy', 'Java'],
     featured: false,
     number: '06',
-    statusKey: 'spiderawakeStatus',
+    statusKey: 'statusRefactor',
     featureKeys: ['spiderawakeFeatureAlarm', 'spiderawakeFeatureChallenges'],
-    interestingKey: 'spiderawakeInteresting',
     technologyGroups: [{ labelKey: 'techAndroid', technologies: ['Python', 'Kivy', 'Java'] }],
     repository: 'https://github.com/SrSpooderman/SpiderAwake',
   },
@@ -208,12 +212,12 @@ export const projects: Project[] = [
     stack: ['Python', 'FastAPI', 'MySQL'],
     featured: true,
     number: '04',
+    statusKey: 'statusStable',
     featureKeys: ['rehuseFeatureTemplates', 'rehuseFeaturePersonalize', 'rehuseFeaturePdf'],
-    interestingKey: 'rehuseInteresting',
+    contributionKey: 'rehuseContribution',
     technologyGroups: [
       { labelKey: 'techBackendAndData', technologies: ['Python', 'FastAPI', 'MySQL'] },
     ],
-    repository: 'https://github.com/SrSpooderman/ReHuse',
   },
 ];
 

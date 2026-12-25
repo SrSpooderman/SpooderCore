@@ -38,4 +38,8 @@ Abre `http://localhost:8080`. El puerto publicado y el puerto interno se configu
 - Comprobación de catálogos: `npm run check:i18n` (también se ejecuta al compilar).
 - Estilos: `src/styles/`; `global.css` importa los módulos de diseño.
 
-Las fichas de proyecto son contenido editorial mantenido en el repositorio. Las releases y el README se obtienen de GitHub durante la compilación. Las métricas del homelab usan el proxy `/api/metrics/summary` de Nginx.
+Las fichas de proyecto son contenido editorial mantenido en el repositorio. Las releases y el README se obtienen de GitHub durante la compilación. Las estadísticas de GitHub de la portada se piden al visitarla, mediante los proxies con caché `/api/github/`. Las métricas del homelab usan el proxy `/api/metrics/summary` de Nginx.
+
+## Contribuir
+
+Los comandos de comprobación y las normas de trabajo están en [AGENTS.md](AGENTS.md).

@@ -11,7 +11,7 @@ const localizedProjects = projects.map((project) => {
     ...project,
     summary: t[`${key}Summary`],
     eyebrow: t[`${key}Eyebrow`],
-    status: project.statusKey ? t[project.statusKey] : project.featured ? t.featured : t.catalog,
+    status: t[project.statusKey],
     contribution:
       project.slug === 'cliponomicon-api' ? t.cliponomiconApiCardContribution : undefined,
     team: project.team?.map((member) => ({ ...member, role: t[member.roleKey] })),
@@ -33,10 +33,6 @@ const otherProjects = localizedProjects
       <span class="period">.</span>
     </h1>
     <p class="page-lede">{t.lede}</p>
-    <div class="page-hero-line">
-      <span>{t.heroLineOne}</span>
-      <span>{t.heroLineTwo}</span>
-    </div>
   </section>
 
   <section class="section wrap featured-projects-section">
@@ -124,7 +120,6 @@ const otherProjects = localizedProjects
   <section class="section wrap other-projects-section">
     <div class="section-heading">
       <div>
-        <p class="eyebrow">{t.otherWork}</p>
         <h2>{t.moreProjects}</h2>
       </div>
       <p class="section-intro">{t.otherIntro}</p>

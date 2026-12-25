@@ -9,7 +9,7 @@ import {
   type MessageGroup,
 } from './locales';
 
-const messageGroups: MessageGroup[] = ['common', 'home', 'demos', 'projects', 'downloads', 'lab'];
+const messageGroups: MessageGroup[] = ['common', 'home', 'projects', 'downloads', 'lab'];
 
 describe('localizedPath', () => {
   it.each([

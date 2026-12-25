@@ -10,7 +10,6 @@ export const GET: APIRoute = () => {
     ...projects.map(({ slug }) => `/projects/${slug}`),
     '/downloads',
     '/lab',
-    '/demos',
   ];
   const urls = paths
     .flatMap((path) => {

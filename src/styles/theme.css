@@ -138,7 +138,6 @@
   color: #67655f;
 }
 :root[data-theme='light'] .profile-card-top,
-:root[data-theme='light'] .profile-name-label,
 :root[data-theme='light'] .github-stat-label,
 :root[data-theme='light'] .profile-focus span,
 :root[data-theme='light'] .profile-tech-list span,
@@ -150,35 +149,6 @@
 :root[data-theme='light'] .project-technology-group b,
 :root[data-theme='light'] .footer-description {
   color: #5f5d57;
-}
-:root[data-theme='light'] .github-stat-value {
-  color: #282723;
-}
-:root[data-theme='light'] .github-stat-range {
-  color: #77746d;
-}
-:root[data-theme='light'] .github-stat + .github-stat {
-  border-color: #c9c6be;
-}
-:root[data-theme='light'] .github-activity-day {
-  border-color: #d8d5cd;
-  background: #eeece6;
-}
-:root[data-theme='light'] .github-activity-day[data-level='1'] {
-  border-color: #e3aaa3;
-  background: #f5d4d0;
-}
-:root[data-theme='light'] .github-activity-day[data-level='2'] {
-  border-color: #df8077;
-  background: #f1b5af;
-}
-:root[data-theme='light'] .github-activity-day[data-level='3'] {
-  border-color: #d85a4f;
-  background: #e97970;
-}
-:root[data-theme='light'] .github-activity-day[data-level='4'] {
-  border-color: #c43d33;
-  background: #f04438;
 }
 :root[data-theme='light'] .tag,
 :root[data-theme='light'] .profile-tech-list span,
@@ -209,7 +179,6 @@
 :root[data-theme='light'] .tech-card,
 :root[data-theme='light'] .lab-spec-card,
 :root[data-theme='light'] .profile-tech-group,
-:root[data-theme='light'] .demo-visual,
 :root[data-theme='light'] .project-facts,
 :root[data-theme='light'] .metrics-note,
 :root[data-theme='light'] .release-project,
@@ -250,12 +219,10 @@
 :root[data-theme='light'] .profile-about-description,
 :root[data-theme='light'] .profile-bio,
 :root[data-theme='light'] .page-lede,
-:root[data-theme='light'] .demo-empty-description,
 :root[data-theme='light'] .featured-project-summary,
 :root[data-theme='light'] .other-project-row p,
 :root[data-theme='light'] .release-message,
 :root[data-theme='light'] .project-screenshots figcaption,
-:root[data-theme='light'] .project-scope-note,
 :root[data-theme='light'] .project-readme-content {
   color: #4f4d47;
 }
@@ -350,8 +317,7 @@
 :root[data-theme='light'] .project-readme-content h3,
 :root[data-theme='light'] .profile-tech-group h3,
 :root[data-theme='light'] .metrics-timestamp,
-:root[data-theme='light'] .release-latest,
-:root[data-theme='light'] .demo-empty h2 {
+:root[data-theme='light'] .release-latest {
   color: #292824;
 }
 :root[data-theme='light'] .release-project-links a,
@@ -360,4 +326,65 @@
 :root[data-theme='light'] .detail-next-link,
 :root[data-theme='light'] .project-release-heading time {
   color: #56544e;
+}
+:root[data-theme='light'] .project-detail-features ul,
+:root[data-theme='light'] .project-resource-link,
+:root[data-theme='light'] .project-readme-content blockquote,
+:root[data-theme='light'] .not-found-description {
+  color: #4f4d47;
+}
+:root[data-theme='light'] .lab-spec-row dt,
+:root[data-theme='light'] .coming-chip,
+:root[data-theme='light'] .page-hero-line,
+:root[data-theme='light'] .other-project-number,
+:root[data-theme='light'] .release-version,
+:root[data-theme='light'] .release-prerelease,
+:root[data-theme='light'] .release-item-heading time {
+  color: #625f58;
+}
+:root[data-theme='light'] .project-readme-content h4,
+:root[data-theme='light'] .project-readme-content h5,
+:root[data-theme='light'] .project-readme-content h6,
+:root[data-theme='light'] .project-readme-content th {
+  color: #292824;
+}
+:root[data-theme='light'] .project-readme-content th,
+:root[data-theme='light'] .project-readme-content pre {
+  border-color: #d5d2ca;
+  background: var(--bg-soft);
+}
+:root[data-theme='light'] .project-readme-content pre code {
+  background: transparent;
+}
+:root[data-theme='light'] .project-readme-content a {
+  color: var(--red-dark);
+}
+:root[data-theme='light'] .github-stat-value {
+  color: #282723;
+}
+:root[data-theme='light'] .github-stat-range {
+  color: #77746d;
+}
+:root[data-theme='light'] .github-stat + .github-stat {
+  border-color: #c9c6be;
+}
+:root[data-theme='light'] .github-activity-day {
+  border-color: #d8d5cd;
+  background: #eeece6;
+}
+:root[data-theme='light'] .github-activity-day[data-level='1'] {
+  border-color: #e3aaa3;
+  background: #f5d4d0;
+}
+:root[data-theme='light'] .github-activity-day[data-level='2'] {
+  border-color: #df8077;
+  background: #f1b5af;
+}
+:root[data-theme='light'] .github-activity-day[data-level='3'] {
+  border-color: #d85a4f;
+  background: #e97970;
+}
+:root[data-theme='light'] .github-activity-day[data-level='4'] {
+  border-color: #c43d33;
+  background: #f04438;
 }

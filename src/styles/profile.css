@@ -8,11 +8,6 @@
   padding-top: 72px;
   padding-bottom: 78px;
 }
-.profile-name-label {
-  margin: 0 0 8px;
-  color: #aaa9a2;
-  font-size: 18px;
-}
 .profile-intro h1 {
   margin: 0;
   font-size: clamp(28px, 5.8vw, 80px);
@@ -38,10 +33,6 @@
 }
 .profile-bio p {
   margin: 0;
-}
-.profile-bio strong {
-  color: #dedbd3;
-  font-weight: 600;
 }
 .profile-actions {
   display: flex;
@@ -139,11 +130,16 @@
 }
 .github-stats {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(100px, 1.15fr) minmax(0, 1fr);
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
   align-items: stretch;
   margin-top: 20px;
   padding-top: 16px;
+  min-height: 128px;
   border-top: 1px solid #302f2c;
+}
+.github-stats[hidden] {
+  display: none;
 }
 .github-stat {
   display: flex;
@@ -166,12 +162,12 @@
 }
 .github-stat-label {
   color: #e2dfd8;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.3;
 }
 .github-stat-range {
   color: #96938b;
-  font-size: 9px;
+  font-size: 11px;
   line-height: 1.35;
 }
 .github-stat-activity {

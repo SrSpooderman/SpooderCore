@@ -17,13 +17,9 @@ const project = {
   ...sourceProject,
   summary: t[`${prefix}Summary`],
   description: t[`${prefix}Description`],
-  status: sourceProject.statusKey ? t[sourceProject.statusKey] : t.catalog,
+  status: t[sourceProject.statusKey],
+  contribution: sourceProject.contributionKey ? t[sourceProject.contributionKey] : undefined,
   features: sourceProject.featureKeys?.map((key) => t[key]) ?? [],
-  featuresTitle: t[`${prefix}FeaturesTitle`],
-  interesting: sourceProject.interestingKey ? t[sourceProject.interestingKey] : undefined,
-  interestingTitle: sourceProject.interestingTitleKey
-    ? t[sourceProject.interestingTitleKey]
-    : undefined,
   technologyGroups: sourceProject.technologyGroups?.map((group) => ({
     label: t[group.labelKey],
     technologies: group.technologies,
@@ -71,32 +67,56 @@ const latestRelease = releases.find((release) => !release.prerelease) ?? release
       </span>
     </div>
     <p class="project-hero-summary">{project.summary}</p>
-    <nav class="project-hero-actions" aria-label={t.projectLinks}>
-      {project.demoUrl && (
-        <a class="button button-primary" href={project.demoUrl} target="_blank" rel="noreferrer">
-          {t.openDemo}
-          <span aria-hidden="true">↗</span>
-        </a>
-      )}
-      {project.repository && (
-        <a class="button button-outline" href={project.repository} target="_blank" rel="noreferrer">
-          {t.openRepository}
-          <span aria-hidden="true">↗</span>
-        </a>
-      )}
-    </nav>
+    {(project.demoUrl || project.repository) && (
+      <nav class="project-hero-actions" aria-label={t.projectLinks}>
+        {project.demoUrl && (
+          <a class="button button-primary" href={project.demoUrl} target="_blank" rel="noreferrer">
+            {t.openDemo}
+            <span aria-hidden="true">↗</span>
+          </a>
+        )}
+        {project.repository && (
+          <a
+            class="button button-outline"
+            href={project.repository}
+            target="_blank"
+            rel="noreferrer"
+          >
+            {t.openRepository}
+            <span aria-hidden="true">↗</span>
+          </a>
+        )}
+      </nav>
+    )}
   </header>
 
   <main class="project-detail-layout wrap">
     <div class="project-detail-main">
+      {project.contribution && (
+        <section class="project-detail-section project-detail-contribution">
+          <p class="eyebrow">{t.contribution}</p>
+          <p>{project.contribution}</p>
+          {project.contributionSources && (
+            <p class="project-commits">
+              {t.contributionCommits}:
+              {project.contributionSources.map((url) => (
+                <a href={url} target="_blank" rel="noreferrer">
+                  {url.split('/').at(-1)?.slice(0, 7)}
+                </a>
+              ))}
+            </p>
+          )}
+        </section>
+      )}
+
       <section class="project-detail-section project-origin">
-        <p class="eyebrow">{t.whyMade}</p>
+        <p class="eyebrow">{t.descriptionLabel}</p>
         <p class="project-description">{project.description}</p>
       </section>
 
       {project.features?.length > 0 && (
         <section class="project-detail-section project-detail-features">
-          <p class="eyebrow">{project.featuresTitle ?? t.features}</p>
+          <p class="eyebrow">{t.features}</p>
           <ul>
             {project.features.map((feature) => (
               <li>{feature}</li>
@@ -163,13 +183,6 @@ const latestRelease = releases.find((release) => !release.prerelease) ?? release
               </li>
             ))}
           </ul>
-        </section>
-      )}
-
-      {project.interesting && (
-        <section class="project-detail-section project-interesting">
-          <p class="eyebrow">{project.interestingTitle ?? t.interestingAspects}</p>
-          <p>{project.interesting}</p>
         </section>
       )}
 

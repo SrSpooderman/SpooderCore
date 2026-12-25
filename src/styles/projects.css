@@ -385,9 +385,6 @@
   background: var(--red);
   content: '';
 }
-.project-story > .project-scope-note {
-  margin-left: 37px;
-}
 .project-story > .project-contribution {
   margin: 50px 0 0 37px;
   padding: 23px 25px 24px;
@@ -596,7 +593,6 @@
   }
   .project-description,
   .project-features,
-  .project-story > .project-scope-note,
   .project-story > .project-contribution {
     margin-left: 0;
   }
@@ -632,21 +628,6 @@
 }
 .project-contribution {
   margin-top: 42px;
-}
-.project-quote {
-  margin: 30px 0 0;
-  padding: 18px 22px;
-  border-left: 3px solid var(--red);
-  color: var(--ink);
-  font-family: var(--display);
-  font-size: clamp(20px, 2.5vw, 28px);
-  line-height: 1.4;
-}
-.project-scope-note {
-  margin-top: 18px;
-  color: #929087;
-  font-size: 14px;
-  line-height: 1.65;
 }
 .project-doc-links ul {
   display: grid;
@@ -985,6 +966,31 @@
   font-size: 16px;
   line-height: 1.7;
 }
+.project-detail-contribution > p {
+  max-width: 760px;
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.75;
+}
+.project-detail-contribution > .eyebrow {
+  margin-bottom: 18px;
+  font-size: 13px;
+}
+.project-detail-contribution > .project-commits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin-top: 16px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 13px;
+}
+.project-commits a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--red);
+  text-underline-offset: 3px;
+}
 .project-detail-features li::marker {
   color: var(--red);
 }
@@ -1031,12 +1037,6 @@
 .project-detail-team li > a {
   color: var(--muted);
   font-size: 12px;
-}
-.project-interesting > p:last-child {
-  max-width: 760px;
-  color: #c1bfb8;
-  font-size: 17px;
-  line-height: 1.75;
 }
 .project-doc-links ul {
   display: flex;
